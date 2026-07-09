@@ -14,33 +14,43 @@ const Skills: React.FC = () => {
       title: 'Frontend',
       color: 'from-blue-500 to-cyan-500',
       skills: [
-        'React.js / Vue.js',
-        'TypeScript',
-        'CSS/SCSS/Tailwind',
-        'Redux/Context API',
+        'React.js',
         'React Native',
+        'TypeScript / JavaScript',
+        'Tailwind CSS',
       ],
     },
     {
       title: 'Backend',
       color: 'from-green-500 to-emerald-500',
       skills: [
-        'JAVA/Spring Boot',
-        'GraphQL/REST APIs',
-        'MongoDB/PostgreSQL',
-        'Python/Django',
-        'AWS/GCP',
+        'Java / Spring Boot',
+        'Node.js',
+        'PostgreSQL / MySQL',
+        'Python',
+        'Golang',
       ],
     },
     {
-      title: 'Tools & Methods',
+      title: 'Cloud & Tools',
       color: 'from-purple-500 to-pink-500',
       skills: [
-        'Git/GitHub/GitLab',
-        'CI/CD Pipelines',
-        'VS Code/IntelliJ',
-        'Android Studio',
-        'Figma/Adobe XD',
+        'AWS',
+        'Vertex AI / Cloud Run / IAM',
+        'Git/GitHub',
+        'VS Code',
+        'scikit-learn',
+      ],
+    },
+    {
+      title: 'AI & GenAI',
+      color: 'from-yellow-500 to-orange-500',
+      skills: [
+        'Claude Code',
+        'OpenAI API / Codex',
+        'LLM Integration & Prompt Engineering',
+        'RAG',
+        'MCP',
       ],
     },
   ];
@@ -67,7 +77,7 @@ const Skills: React.FC = () => {
           initial={{ opacity: 0, y: 50 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="grid md:grid-cols-3 gap-8 mb-20"
+          className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-20"
         >
           {skillCategories.map((category, index) => (
             <motion.div
@@ -125,14 +135,14 @@ const Skills: React.FC = () => {
                 <div className="flex-1">
                   <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-4">
                     <div>
-                      <h3 className="text-2xl font-bold text-white mb-2">Bachelor of Computer Science</h3>
+                      <h3 className="text-2xl font-bold text-white mb-2">B.Tech in Computer Science (AI Specialization)</h3>
                       <p className="text-red-500 font-semibold text-lg">Noida Institute of Engineering & Technology,Greater Noida</p>
                     </div>
                     <span className="text-gray-400 font-medium mt-2 lg:mt-0">2021 - 2025</span>
                   </div>
                   <p className="text-gray-300 leading-relaxed mb-4">
-                    Comprehensive study in computer science fundamentals including algorithms, data structures, 
-                    software engineering, Artificial Intelligence and database systems. Specialized in web development and user interface design.
+                    Comprehensive study in computer science fundamentals including algorithms, data structures,
+                    software engineering, and database systems, with a specialization in Artificial Intelligence.
                   </p>
                   <div className="flex flex-wrap gap-2">
                     <span className="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-sm border border-gray-700">
@@ -247,7 +257,7 @@ const Skills: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.8 }}
               >
-                <h4 className="text-lg font-semibold text-red-500 mb-1">Software Engineering Job Simulation</h4>
+                <h4 className="text-lg font-semibold text-red-500 mb-1">Software Engineering</h4>
                 <p className="text-gray-400 mb-1">JPMorgan Chase & Co</p>
                 <p className="text-gray-500 text-sm">2025</p>
               </motion.div>
@@ -256,17 +266,8 @@ const Skills: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.9 }}
               >
-                <h4 className="text-lg font-semibold text-red-500 mb-1">Advanced Software Engineering Job Simulation</h4>
+                <h4 className="text-lg font-semibold text-red-500 mb-1">Advanced Software Engineering Virtual Experience Program</h4>
                 <p className="text-gray-400 mb-1">Walmart USA</p>
-                <p className="text-gray-500 text-sm">2025</p>
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 1.0 }}
-              >
-                <h4 className="text-lg font-semibold text-red-500 mb-1">Data Visualisation: Empowering Business with Effective Insights Job Simulation</h4>
-                <p className="text-gray-400 mb-1">Tata Group</p>
                 <p className="text-gray-500 text-sm">2025</p>
               </motion.div>
             </div>

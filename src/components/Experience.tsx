@@ -13,22 +13,36 @@ const Experience: React.FC = () => {
   const experiences = [
     {
       id: 1,
-      title: 'Software Developer',
-      company: 'Adbook Communication Pvt Ltd',
-      period: 'May 2025 - Present',
+      title: 'Software Engineer',
+      company: 'Inspiring Seniors Foundation',
+      period: 'Jan 2026 - Present',
       location: 'Delhi, India',
       type: 'Full-time',
-      description: 'Architecting OOTER from scratch — a scalable platform for outdoor advertising, with AdBook as its mobile app for hoarding rentals, vendor onboarding, and real-time bookings.',
+      description: 'Leading end-to-end development of the ISF mobile application with AI-enabled tools and senior-friendly usability features, while managing the ISF website and UI/UX performance optimisation.',
       achievements: [
-        'Contributing to the MVP build of OOTER using Java Spring Boot and PostgreSQL for backend development.',
-        'Assisting in React Native-based frontend integration to support mobile-first user interactions.',
-        'Supporting API design, role-based authentication, and early-stage feature workflows.',
-        'Involved in product planning, tech discussions, and roadmap alignment tied to equity milestones',
+        'Customised CRM modules and integrated third-party platforms (Zoho, Razorpay, WATI) with secure dashboards, admin controls, and robust data management for end-to-end program hosting.',
+        'Built process workflows and communication automation, oversaw IT operations, and led the technology team to deliver their KRAs across stakeholder registration, onboarding, and feedback management.',
+        'Applied AI-enabled tools to improve accessibility and usability for a senior citizen user base.',
       ],
-      technologies: ['React Native', 'TypeScript', 'Java', 'Postgresql'],
+      technologies: ['React Native', 'React.js', 'Zoho CRM', 'Razorpay', 'WATI', 'AI Tools'],
     },
     {
       id: 2,
+      title: 'Software Developer',
+      company: 'Adbook Communication Pvt Ltd',
+      period: 'May 2025 - Jan 2026',
+      location: 'Delhi, India',
+      type: 'Full-time',
+      description: 'Spearheaded the MVP backend architecture for OOTER, a scalable outdoor advertising marketplace platform, using Java Spring Boot and PostgreSQL.',
+      achievements: [
+        'Spearheaded the MVP backend architecture using Java Spring Boot and PostgreSQL, implementing secure RBAC (Role-Based Access Control) and high-availability API endpoints to support rapid user scaling.',
+        'Assisted in React Native-based frontend integration to support mobile-first user interactions.',
+        'Involved in product planning, tech discussions, and roadmap alignment tied to equity milestones.',
+      ],
+      technologies: ['React Native', 'TypeScript', 'Java', 'Spring Boot', 'PostgreSQL'],
+    },
+    {
+      id: 3,
       title: 'Web Tech Intern',
       company: 'Vardhman Auto Industries',
       period: 'Feb 2025 - May 2025',
@@ -44,7 +58,7 @@ const Experience: React.FC = () => {
       technologies: ['React', 'Node.js', 'MySQl'],
     },
     {
-      id: 3,
+      id: 4,
       title: 'AI Intern',
       company: 'SKOLAR',
       period: 'Aug 2023 - Oct 2023',
@@ -64,7 +78,7 @@ const Experience: React.FC = () => {
   const stats = [
   { label: 'Programming experience', value: '5+', icon: Calendar },
   { label: 'Projects Completed', value: '10+', icon: Award },
-  { label: 'Companies Worked', value: '3', icon: Users },
+  { label: 'Companies Worked', value: '4', icon: Users },
   { label: 'Tools & Platforms Used', value: '15+', icon: MapPin },
 ];
 

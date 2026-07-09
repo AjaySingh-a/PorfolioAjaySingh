@@ -6,7 +6,7 @@ const Projects: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedProject, setSelectedProject] = useState<number | null>(null);
 
-  const categories = ['all', 'react', 'React Native', 'Java','Python', 'Fullstack'];
+  const categories = ['all', 'react', 'React Native', 'Java', 'Python', 'Fullstack', 'AI'];
 
   const projects = [
     {
@@ -55,14 +55,25 @@ const Projects: React.FC = () => {
     },
     {
       id: 5,
-      title: 'OOTER(This is a work in progress)',
-      description: 'OOTER is a cross-platform mobile app that connects advertisers with hoarding vendors, making outdoor ad booking seamless and efficient. It features real-time availability, role-based access, secure payments, and a user-friendly interface built with React Native and Spring Boot.',
-      longDescription: 'OOTER is a cross-platform mobile app that connects advertisers with hoarding vendors, making outdoor ad booking seamless and efficient. It features real-time availability, role-based access, secure payments, and a user-friendly interface built with React Native and Spring Boot.',
+      title: 'OOTER – Outdoor Advertising Marketplace',
+      description: 'A multi-vendor marketplace engine for outdoor advertising, with real-time booking logic and dynamic pricing to reduce transaction friction. Integrates Supabase, Cloudinary, Razorpay payments, and Google Maps for location discovery.',
+      longDescription: 'Architected and deployed a multi-vendor marketplace engine, integrating real-time booking logic and dynamic pricing to reduce transaction friction for outdoor advertising. Integrated Supabase DB, Cloudinary for media, Razorpay payments, and Google Maps API for location discovery. Implemented JWT security, microservices with caching, and offline mobile support. Built with React Native, TypeScript, and Spring Boot.',
       image: '/1.png',
       category: ['React Native', 'Java', 'Fullstack'],
-      tags: ['React Native', 'Java', 'Springboot', 'PostgreSQL'],
+      tags: ['React Native', 'TypeScript', 'Spring Boot', 'Supabase', 'Razorpay'],
       liveUrl: 'https://play.google.com/store/apps/details?id=com.ajay.s_16.ooterfrontend',
       githubUrl: 'https://github.com/AjaySingh-a/ooter-backend.git',
+    },
+    {
+      id: 6,
+      title: 'FluxGuardian – AI Schema-Governance GitHub App',
+      description: 'An AI-powered GitHub App that auto-analyzes pull requests with SQL schema changes, posting blast-radius, PII, and owner-impact reports before merge to prevent breaking changes in production.',
+      longDescription: 'Built an AI-powered GitHub App that auto-analyzes pull requests with SQL schema changes, posting blast-radius, PII, and owner-impact reports before merge to prevent breaking changes in production. Integrated the Claude (Anthropic) SDK with OpenMetadata column-level lineage to auto-generate safe 3-step migration plans and flag governance gaps and GDPR/PII compliance warnings in under 10 seconds. Engineered multi-surface delivery — GitHub App (JWT + HMAC webhooks), Slack bot, and an MCP server for Claude Desktop — on a FastAPI backend validated by 181 passing tests.',
+      image: '/logo.png',
+      category: ['Python', 'Fullstack', 'AI'],
+      tags: ['Python', 'FastAPI', 'Claude AI', 'React', 'MCP'],
+      liveUrl: '#',
+      githubUrl: '#',
     },
 
   ];

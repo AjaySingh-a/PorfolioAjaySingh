@@ -12,25 +12,30 @@ const About: React.FC = () => {
     { name: 'Frontend Development', level: 95 },
     { name: 'Backend Development', level: 94 },
     { name: 'FullStack Development', level: 92 },
-    { name: 'Data Analytics', level: 72 },
+    { name: 'AI & GenAI Integration', level: 88 },
     { name: 'Database', level: 84 },
   ];
 
   const timeline = [
     {
       year: '2023',
-      title: 'AI intern',
-      description: 'Began my tech journey as an AI intern at SKOLAR.',
+      title: 'AI Intern',
+      description: 'Began my tech journey as an AI intern at SKOLAR, working on data preprocessing and model training.',
     },
     {
       year: '2025',
-      title: 'Web tech intern',
-      description: 'Joined a startup as Web tech intern and learned project management.',
+      title: 'Web Tech Intern',
+      description: 'Joined Vardhman Auto Industries as a Web Tech Intern and learned project management fundamentals.',
     },
     {
       year: '2025',
       title: 'Software Developer',
-      description: 'Promoted to Software Developer at Adbook Commmunication private limited.',
+      description: 'Joined Adbook Communication Pvt. Ltd., spearheading the MVP backend architecture with Java Spring Boot and PostgreSQL.',
+    },
+    {
+      year: '2026',
+      title: 'Software Engineer',
+      description: 'Leading end-to-end development of the ISF mobile app and website at Inspiring Seniors Foundation, with AI-enabled tools and senior-friendly usability.',
     },
   ];
 
@@ -57,12 +62,10 @@ const About: React.FC = () => {
             <h2 className="text-3xl font-bold mb-6">Who I Am</h2>
             <div className="space-y-4 text-gray-300 leading-relaxed">
               <p>
-                I’m a full-stack developer with strong hands-on experience in both backend and frontend development. I work primarily with Java, Spring Boot, React Native, JavaScript, and Python to build clean, scalable, and user-centric applications. I take pride in writing maintainable code, designing intuitive user interfaces, and delivering features that align with real-world product goals. I'm comfortable taking ownership of projects, collaborating across teams, and adapting quickly to new technologies. My focus is always on building high-quality digital solutions that create real value for users and businesses alike.
+                I'm a software engineer with strong problem-solving skills in Data Structures & Algorithms and hands-on experience in full-stack, scalable application development. I work primarily with Java, Spring Boot, React Native, JavaScript/TypeScript, and Python to build clean, scalable, and user-centric applications. I take pride in writing maintainable code, designing intuitive user interfaces, and delivering features that align with real-world product goals.
               </p>
               <p>
-                Beyond coding, I contribute to open-source projects, mentor junior
-                developers, and stay at the forefront of emerging technologies
-                through continuous learning.
+                I'm currently applying cloud-native and AI engineering principles — including LLM integration, prompt engineering, RAG, and MCP — to build intelligent, scalable applications, while leading the technology function at Inspiring Seniors Foundation.
               </p>
             </div>
 

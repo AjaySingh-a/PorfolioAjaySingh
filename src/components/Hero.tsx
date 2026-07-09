@@ -65,16 +65,16 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             transition={{ delay: 0.9 }}
             className="text-2xl md:text-3xl text-gray-300 mb-8"
           >
-            Full Stack Developer
+            Software Engineer — Full Stack & AI
           </motion.h2>
-          
+
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.1 }}
             className="text-lg text-gray-400 max-w-2xl mx-auto mb-12"
           >
-            I specialise in designing and building high performance web and mobile applications combining pixel perfect interfaces with scalable architectures.
+            I build scalable full-stack and mobile applications with React Native, Spring Boot, and modern cloud platforms, applying cloud-native and AI engineering principles to create intelligent, high-performance products.
           </motion.p>
           
           <motion.div
