@@ -37,6 +37,11 @@ const About: React.FC = () => {
       title: 'Software Engineer',
       description: 'Leading end-to-end development of the ISF mobile app and website at Inspiring Seniors Foundation, with AI-enabled tools and senior-friendly usability.',
     },
+    {
+      year: '2026',
+      title: 'AI Builder & Open Source',
+      description: 'Shipped FluxGuardian (AI schema governance with Claude + OpenMetadata), FirstDomino at Graph Hacks 2026 (FalkorDB), and memdrive, an open-source backup tool for Claude Code memory.',
+    },
   ];
 
   return (
@@ -157,7 +162,7 @@ const About: React.FC = () => {
             <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-red-500 to-purple-500"></div>
             {timeline.map((item, index) => (
               <motion.div
-                key={item.year}
+                key={`${item.year}-${item.title}`}
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.2 }}

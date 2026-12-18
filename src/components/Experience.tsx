@@ -21,10 +21,10 @@ const Experience: React.FC = () => {
       description: 'Leading end-to-end development of the ISF mobile application with AI-enabled tools and senior-friendly usability features, while managing the ISF website and UI/UX performance optimisation.',
       achievements: [
         'Customised CRM modules and integrated third-party platforms (Zoho, Razorpay, WATI) with secure dashboards, admin controls, and robust data management for end-to-end program hosting.',
-        'Built process workflows and communication automation, oversaw IT operations, and led the technology team to deliver their KRAs across stakeholder registration, onboarding, and feedback management.',
+        'Built process workflows and communication automation, oversaw IT operations, led the complete AWS setup, infrastructure and migration, and led the technology team to deliver their KRAs across stakeholder registration, onboarding, and feedback management.',
         'Applied AI-enabled tools to improve accessibility and usability for a senior citizen user base.',
       ],
-      technologies: ['React Native', 'React.js', 'Zoho CRM', 'Razorpay', 'WATI', 'AI Tools'],
+      technologies: ['React Native', 'React.js', 'AWS', 'Zoho CRM', 'Razorpay', 'WATI', 'AI Tools'],
     },
     {
       id: 2,
@@ -55,7 +55,7 @@ const Experience: React.FC = () => {
         'Led cross-functional collaboration and handled technical responsibilities in a dynamic startup environment.',
         'Supported the on-time execution of new projects by streamlining incoming requests and task prioritization.',
       ],
-      technologies: ['React', 'Node.js', 'MySQl'],
+      technologies: ['React', 'Node.js', 'MySQL'],
     },
     {
       id: 4,
@@ -77,7 +77,7 @@ const Experience: React.FC = () => {
 
   const stats = [
   { label: 'Programming experience', value: '5+', icon: Calendar },
-  { label: 'Projects Completed', value: '10+', icon: Award },
+  { label: 'Projects Shipped', value: '15+', icon: Award },
   { label: 'Companies Worked', value: '4', icon: Users },
   { label: 'Tools & Platforms Used', value: '15+', icon: MapPin },
 ];

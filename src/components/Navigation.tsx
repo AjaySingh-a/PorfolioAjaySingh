@@ -70,7 +70,7 @@ const Navigation: React.FC<NavigationProps> = ({ currentSection, onNavigate }) =
 
               {/* Download CV Button */}
               <a
-                href="/Ajay Singh.pdf"
+                href="/Ajay_Singh_Resume.pdf"
                 download
                 className="bg-red-500 hover:bg-red-600 px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 transition-colors"
               >
@@ -119,7 +119,7 @@ const Navigation: React.FC<NavigationProps> = ({ currentSection, onNavigate }) =
 
               {/* Mobile Download CV */}
               <a
-                href="/Ajaysingh_asm16092003@gmail.com_resume.pdf"
+                href="/Ajay_Singh_Resume.pdf"
                 download
                 className="bg-red-500 hover:bg-red-600 px-4 py-2 rounded-lg text-lg font-medium flex items-center gap-2 transition-colors block w-full text-left"
               >

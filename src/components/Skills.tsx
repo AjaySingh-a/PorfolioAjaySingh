@@ -51,6 +51,7 @@ const Skills: React.FC = () => {
         'LLM Integration & Prompt Engineering',
         'RAG',
         'MCP',
+        'Agentic AI',
       ],
     },
   ];
