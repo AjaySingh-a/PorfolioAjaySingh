@@ -1,14 +1,303 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ajay Singh — Software Engineer | Full Stack & AI</title>
-    <meta name="description" content="Ajay Singh — Software Engineer building full-stack, mobile and AI products with React Native, Spring Boot, Python and Claude. Projects include FluxGuardian, FirstDomino and OOTER." />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajay Singh — Software Engineer | Full Stack &amp; AI</title>
+<meta name="description" content="Ajay Singh, Software Engineer at Inspiring Seniors Foundation, building full-stack, mobile and AI products with React Native, Spring Boot, Python and Claude. Projects include Sama Matrimony, FluxGuardian, FirstDomino and OOTER.">
+<meta property="og:title" content="Ajay Singh — Software Engineer">
+<meta property="og:description" content="Full-stack, mobile and AI products. Portfolio and build logs.">
+<meta property="og:image" content="https://porfolio-ajay-singh.vercel.app/assets/cover-3.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<canvas id="bug" aria-hidden="true"></canvas>
+<div class="curtain" id="curtain" aria-hidden="true"><b id="curtainword">Work<span>.</span></b></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="mark" href="#home" data-go="home" aria-label="Ajay Singh, home">as.</a>
+  <nav aria-label="Main">
+    <a href="#work" data-go="work">Work</a>
+    <a href="#about" data-go="about">About</a>
+    <a href="#writing" data-go="writing">Writing</a>
+    <a class="hide" href="#contact" data-scroll="contact">Contact</a>
+  </nav>
+</header>
+
+<!-- ============================== HOME ============================== -->
+<main class="view" data-view="home" data-title="Home">
+  <section class="hero">
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <h1 class="disp">Ajay Singh</h1>
+    <div class="hero-low">
+      <p class="hv">Software engineer in Delhi. I build AI agents and full-stack products that real people use.</p>
+      <p class="note" id="hint"><i></i><span>Move your mouse. Something lives here.</span></p>
+      <a class="pill" href="#work" data-go="work">See the work <span class="arrow">→</span></a>
+    </div>
+  </section>
+
+  <section class="skew dark" aria-label="What I work on">
+    <div class="line" id="skewline"><span>Spring Boot <b>✦</b></span><span>React Native <b>✦</b></span><span>Agentic AI <b>✦</b></span><span>Claude &amp; MCP <b>✦</b></span><span>RAG <b>✦</b></span><span>AWS <b>✦</b></span><span>PostgreSQL <b>✦</b></span></div>
+  </section>
+
+  <section class="intro" aria-labelledby="intro-h">
+    <h2 id="intro-h" class="disp hv rv">Hi, I'm Ajay.</h2>
+    <div class="copy">
+      <p class="read hv">I like the moment software meets real people: a pull request that must not break production, a billboard booked from a phone, a button a seventy-year-old can press with confidence.</p>
+      <p class="sm hv rv">I'm a Software Engineer at Inspiring Seniors Foundation, leading the ISF mobile app, the website and the complete AWS setup and migration. Before that I was a Software Developer at Adbook Communication, where I built the MVP backend for OOTER in Java Spring Boot and PostgreSQL.</p>
+    </div>
+    <div class="facts rv">
+      <div><b data-to="181">181</b><span class="hv">passing tests behind FluxGuardian</span></div>
+      <div><b data-to="10" data-pre="<" data-suf="s">&lt;10s</b><span class="hv">to a safe 3-step migration plan</span></div>
+      <div><b data-to="3">3</b><span class="hv">platforms wired into ISF: Zoho, Razorpay, WATI</span></div>
+      <div><b data-to="4">4</b><span class="hv">services in OOTER: Supabase, Cloudinary, Razorpay, Maps</span></div>
+    </div>
+  </section>
+
+  <section class="work" aria-labelledby="work-h">
+    <div class="sechead">
+      <h2 id="work-h" class="disp hv rv">Things I've built</h2>
+      <div class="rv"><a class="pill ghost" href="#work" data-go="work">Every project <span class="arrow">→</span></a></div>
+    </div>
+
+    <article class="card c5" style="--i:0"><div class="in">
+      <div class="txt">
+        <div class="meta"><span>2026</span><span>Matchmaking</span><span>Launching next month</span></div>
+        <h3 class="hv">Sama Matrimony</h3>
+        <p class="hv">A private, founder-led matchmaking service. A person verifies every profile, photos stay hidden by default and contact details are shared only when both sides say yes.</p>
+        <div class="stats"><div><b>48 hrs</b><span>to verify a profile</span></div><div><b>2-way</b><span>consent before contact</span></div></div>
+        <div class="links"><a href="https://staging.samamatrimony.com/">Preview the site ↗</a></div>
+      </div>
+      <div class="shot duo"><div class="win"><div class="chrome"><i></i><i></i><i></i><span>samamatrimony.com</span></div><div class="pic"><img src="assets/sama.jpg" alt="Sama Matrimony home page: a trusted, private matchmaking experience" width="1440" height="900"></div></div><div class="mini"><img src="assets/sama-m.jpg" alt="" width="390" height="844" loading="lazy"></div></div>
+    </div></article>
+
+    <article class="card c6" style="--i:1"><div class="in">
+      <div class="txt">
+        <div class="meta"><span>Jan 2026 – now</span><span>Software Engineer</span></div>
+        <h3 class="hv">Inspiring Seniors</h3>
+        <p class="hv">I lead the ISF mobile app, with AI-enabled tools and senior-friendly features, and run the website. I customised the CRM, wired in Zoho, Razorpay and WATI, and led the complete AWS setup and migration.</p>
+        <div class="stats"><div><b>3</b><span>platforms integrated</span></div><div><b>AWS</b><span>setup and migration</span></div></div>
+        <div class="links"><a href="https://inspiringseniors.org/">Visit the site ↗</a></div>
+      </div>
+      <div class="shot duo"><div class="win"><div class="chrome"><i></i><i></i><i></i><span>inspiringseniors.org</span></div><div class="pic"><img src="assets/isf.jpg" alt="Inspiring Seniors Foundation home page: purposeful engagement" width="1440" height="900" loading="lazy"></div></div><div class="mini"><img src="assets/isf-m.jpg" alt="" width="390" height="844" loading="lazy"></div></div>
+    </div></article>
+
+    <article class="card c1" style="--i:2"><div class="in">
+      <div class="txt">
+        <div class="meta"><span>2026</span><span>Graph Hacks</span><span>FalkorDB</span></div>
+        <h3 class="hv">FirstDomino</h3>
+        <p class="hv">Rebuilds a patient's medication story as a graph and spots prescribing cascades, where a side effect is mistaken for a new illness and treated with another medicine.</p>
+        <div class="stats"><div><b>12/12</b><span>synthetic cases agree</span></div><div><b>1</b><span>question asked</span></div></div>
+        <div class="links"><a href="https://firstdomino-web.vercel.app">Live app ↗</a><a href="https://github.com/AjaySingh-a/firstdomino">Source</a></div>
+      </div>
+      <div class="shot"><div class="win"><div class="chrome"><i></i><i></i><i></i><span>firstdomino-web.vercel.app</span></div><div class="pic"><img src="assets/fd-demo.gif" alt="FirstDomino medication timeline, a dashed arc turning solid as the missing fact is answered" width="860" height="480"></div></div></div>
+    </div></article>
+
+    <article class="card c2" style="--i:3"><div class="in">
+      <div class="txt">
+        <div class="meta"><span>Python</span><span>FastAPI</span><span>Claude AI</span><span>React</span></div>
+        <h3 class="hv">FluxGuardian</h3>
+        <p class="hv">An AI-powered GitHub App that reads every pull request with a SQL schema change and posts its blast radius, PII and owner impact before merge, with a safe 3-step migration plan from Claude and OpenMetadata lineage.</p>
+        <div class="stats"><div><b>181</b><span>passing tests</span></div><div><b>&lt;10s</b><span>to a migration plan</span></div></div>
+        <div class="links"><a href="https://www.youtube.com/watch?v=HPYZcWkim9w">Watch demo ↗</a><a href="https://github.com/AjaySingh-a/fluxguardian">Source</a></div>
+      </div>
+      <div class="shot"><div class="win"><div class="chrome"><i></i><i></i><i></i><span>fluxguardian · overview</span></div><div class="pic"><img src="assets/fg-hero.jpg" alt="FluxGuardian overview listing pull requests flagged as breaking" width="1400" height="771" loading="lazy"></div></div></div>
+    </div></article>
+
+    <article class="card c3" style="--i:4"><div class="in">
+      <div class="txt">
+        <div class="meta"><span>MCP server</span><span>Slack bot</span><span>GitHub App</span></div>
+        <h3 class="hv">Inside Claude</h3>
+        <p class="hv">FluxGuardian works in three places from one FastAPI backend: a GitHub App with JWT and HMAC webhooks, a Slack bot, and an MCP server, so you can ask Claude Desktop what breaks if you drop a column.</p>
+        <div class="links"><a href="https://github.com/AjaySingh-a/fluxguardian">How it works ↗</a></div>
+      </div>
+      <div class="shot"><div class="win"><div class="chrome"><i></i><i></i><i></i><span>Claude Desktop</span></div><div class="pic"><img src="assets/fg-desktop.jpg" alt="Claude Desktop using FluxGuardian tools on a dropped column" width="1400" height="910" loading="lazy"></div></div></div>
+    </div></article>
+
+    <article class="card c4" style="--i:5"><div class="in">
+      <div class="txt">
+        <div class="meta"><span>React Native</span><span>TypeScript</span><span>Spring Boot</span></div>
+        <h3 class="hv">OOTER</h3>
+        <p class="hv">A multi-vendor marketplace for outdoor advertising, with real-time booking and dynamic pricing. Supabase, Cloudinary, Razorpay and Google Maps, JWT security, microservices with caching and offline mobile support.</p>
+        <div class="links"><a href="https://play.google.com/store/apps/details?id=com.ooter.app">Get it on Play ↗</a><a href="https://ooterapp.in">Website ↗</a></div>
+      </div>
+      <div class="shot"><div class="phone" data-ui><div class="scr">
+        <div class="top"><img src="assets/ooter.jpg" alt="OOTER" width="1000" height="1000"><i></i></div>
+        <div class="q">Find a billboard near you</div>
+        <div class="search">Search city or area</div>
+        <div class="cities">
+          <div><img src="assets/city-delhi.jpg" alt="" loading="lazy"><span>Delhi</span></div>
+          <div><img src="assets/city-mumbai.jpg" alt="" loading="lazy"><span>Mumbai</span></div>
+          <div><img src="assets/city-goa.jpg" alt="" loading="lazy"><span>Goa</span></div>
+          <div><img src="assets/city-bangalore.jpg" alt="" loading="lazy"><span>Bangalore</span></div>
+        </div>
+        <div class="book">Book a site</div>
+      </div></div></div>
+    </div></article>
+  </section>
+
+  <section class="career dark" id="career" aria-labelledby="career-h">
+    <div class="head">
+      <h2 id="career-h" class="disp hv rv">One push, five chapters</h2>
+      <p class="how hv rv">Every job knocked over the next. Push the first domino: the chain pauses on each chapter so you can read it. Tap any fallen domino to go back to it.</p>
+    </div>
+    <div class="chapter" aria-live="polite">
+      <div class="yr" id="cy">2019</div>
+      <div><div class="who" id="cw">Five chapters</div><div class="what" id="cd">From Kendriya Vidyalaya in 2019 to Inspiring Seniors Foundation in 2026. The last domino is still standing.</div></div>
+      <div class="count" id="cc">0 / 5</div>
+    </div>
+    <div class="timer" aria-hidden="true"><i id="timer"></i></div>
+    <div class="stage" id="stage"><div class="floor"></div></div>
+    <div class="ctrl">
+      <button class="pill light" id="push" type="button">Push the first domino</button>
+      <button class="pill ghost" id="next" type="button" hidden>Next chapter →</button>
+      <button class="pill ghost" id="pause" type="button" hidden>Pause</button>
+      <button class="pill ghost" id="reset" type="button" hidden>Stand them back up</button>
+      <a class="pill light" id="talk" href="mailto:asm16092003@gmail.com?subject=Let%27s%20talk" hidden>Talk to me</a>
+      <span class="msg" id="cm"></span>
+    </div>
+  </section>
+
+  <section class="writing dark" aria-labelledby="logs-h">
+    <div class="sechead">
+      <h2 id="logs-h" class="disp hv rv">Build logs</h2>
+      <div class="rv"><a class="pill ghost" href="#writing" data-go="writing">All writing <span class="arrow">→</span></a></div>
+    </div>
+    <ul class="posts peeklist" data-posts="home"></ul>
+  </section>
+</main>
+
+<!-- ============================== WORK ============================== -->
+<main class="view" data-view="work" data-title="Work">
+  <header class="phead">
+    <h1 class="disp hv">Work</h1>
+    <p class="hv">Everything I've built since 2024: products people use, AI agents, developer tools and a few experiments. Hover a row to see it.</p>
+  </header>
+  <section class="index" aria-label="All projects">
+    <div class="chips" id="workchips" role="group" aria-label="Filter projects"></div>
+    <ul class="posts peeklist" id="worklist"></ul>
+  </section>
+</main>
+
+<!-- ============================== ABOUT ============================== -->
+<main class="view" data-view="about" data-title="About">
+  <section class="about-top">
+    <h1 class="disp hv">About me</h1>
+    <figure class="portrait" style="margin:0"><img src="assets/ajay.jpg" alt="Ajay Singh" width="497" height="502"></figure>
+    <div class="copy">
+      <p class="read hv">I'm a software engineer from Delhi who likes the unglamorous part: the backend that keeps a booking honest, the test that catches a broken migration, the screen that works for someone's grandmother.</p>
+      <p class="sm hv rv">Software developer with strong problem-solving skills in data structures and algorithms and hands-on experience building full-stack, scalable applications. Skilled in React Native, Spring Boot and modern cloud platforms, and driven to apply cloud-native and AI engineering to build intelligent, scalable products.</p>
+      <div class="rv"><a class="pill" href="/Ajay_Singh_Resume.pdf">Read my resume <span class="arrow">↗</span></a></div>
+    </div>
+  </section>
+  <section class="jobs" aria-labelledby="jobs-h">
+    <h2 id="jobs-h" class="disp hv rv">Experience</h2>
+    <ol>
+      <li class="rv"><span class="y">Jan 2026 – Present</span><b class="hv">Inspiring Seniors Foundation<small>Software Engineer</small></b><span class="hv">Leading end-to-end development of the ISF mobile app with AI-enabled tools and senior-friendly features, and managing the website and its UI/UX performance. Customised CRM modules and integrated Zoho, Razorpay and WATI with secure dashboards and admin controls. Built workflows and communication automation, oversaw IT operations, led the complete AWS setup, infrastructure and migration, and led the technology team.</span></li>
+      <li class="rv"><span class="y">May 2025 – Jan 2026</span><b class="hv">Adbook Communication<small>Software Developer</small></b><span class="hv">Built the MVP backend architecture in Java Spring Boot and PostgreSQL, with secure role-based access control and high-availability APIs for rapid user growth. Helped integrate the React Native frontend, and took part in product planning and roadmap decisions.</span></li>
+    </ol>
+    <h2 class="disp hv rv" style="margin-top:clamp(64px,8vw,120px)">Education</h2>
+    <ol>
+      <li class="rv"><span class="y">2021 – 2025</span><b class="hv">Noida Institute of Engineering and Technology</b><span class="hv">Bachelor of Technology in Computer Science, specialisation in Artificial Intelligence.</span></li>
+      <li class="rv"><span class="y">2019 – 2021</span><b class="hv">Kendriya Vidyalaya</b><span class="hv">Senior Secondary Education: PCM with Computer Science.</span></li>
+    </ol>
+  </section>
+  <section class="kit" aria-labelledby="kit-h">
+    <h2 id="kit-h" class="disp hv rv">Skills</h2>
+    <div class="groups">
+      <div class="rv"><h3 class="hv">Languages</h3><ul><li>Java</li><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>SQL</li><li>Golang</li></ul></div>
+      <div class="rv"><h3 class="hv">Frameworks &amp; databases</h3><ul><li>Spring Boot</li><li>PostgreSQL</li><li>React Native</li><li>React.js</li><li>Node.js</li><li>Tailwind CSS</li><li>MySQL</li></ul></div>
+      <div class="rv"><h3 class="hv">Tools &amp; platforms</h3><ul><li>AWS</li><li>Vertex AI</li><li>Cloud Run</li><li>IAM</li><li>Vertex AI Agent Builder</li><li>Git/GitHub</li><li>scikit-learn</li><li>VS Code</li></ul></div>
+      <div class="rv"><h3 class="hv">AI &amp; GenAI</h3><ul><li>Claude Code</li><li>OpenAI Codex</li><li>OpenAI API</li><li>LLM integration</li><li>Prompt engineering</li><li>RAG</li><li>MCP</li><li>Agentic AI</li></ul></div>
+      <div class="rv"><h3 class="hv">Libraries</h3><ul><li>pandas</li><li>NumPy</li><li>Matplotlib</li></ul></div>
+    </div>
+  </section>
+  <section class="kit creds" aria-labelledby="creds-h">
+    <h2 id="creds-h" class="disp hv rv">Certifications &amp; achievements</h2>
+    <div class="groups">
+      <div class="rv"><h3 class="hv">Certifications</h3><ol class="plain"><li><b>IBM</b> Introduction to Artificial Intelligence</li><li><b>University of Michigan</b> Python Basics</li><li><b>IBM</b> Python for Data Science, AI &amp; Development</li></ol></div>
+      <div class="rv"><h3 class="hv">Achievements</h3><ol class="plain"><li><b>Walmart USA</b> Advanced Software Engineering Virtual Experience Program</li><li><b>JPMorgan Chase &amp; Co</b> Software Engineering</li></ol></div>
+    </div>
+  </section>
+  <figure class="city">
+    <img src="assets/cp.jpg" alt="Connaught Place, New Delhi, at street level" width="1920" height="1130" loading="lazy">
+    <figcaption>Built in Delhi, shipped everywhere.</figcaption>
+  </figure>
+</main>
+
+<!-- ============================== WRITING ============================== -->
+<main class="view dark" data-view="writing" data-title="Writing" style="min-height:100vh">
+  <header class="phead">
+    <h1 class="disp hv">Writing</h1>
+    <p class="hv">Build logs: how things were made, what broke, and what I'd do again.</p>
+  </header>
+  <section class="index" aria-label="All posts">
+    <div class="chips" id="postchips" role="group" aria-label="Filter posts"></div>
+    <ul class="posts peeklist" data-posts="all"></ul>
+    <div class="sub rv">
+      <p class="hv">One email when a new build log ships.</p>
+      <form id="subform">
+        <label class="sr" for="em">Your email</label>
+        <input id="em" name="email" type="email" required placeholder="you@company.com">
+        <button class="pill" type="submit">Subscribe</button>
+        <span class="ok" id="subok" aria-live="polite"></span>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ============================== POST ============================== -->
+<main class="view" data-view="post-fluxguardian" data-title="Reading">
+  <header class="post-head">
+    <div class="k"><a href="#writing" data-go="writing">← All writing</a><span>AI</span><span>7 min read</span><span>Sample post</span></div>
+    <h1 class="disp hv">How FluxGuardian reviews a schema change in under ten seconds</h1>
+  </header>
+  <figure class="post-hero" style="margin-top:0"><img src="assets/fg-hero.jpg" alt="FluxGuardian overview screen" width="1400" height="771"></figure>
+  <section class="article">
+    <aside class="note">A sample post, written to show how build logs will read. The words will be replaced with the real write-up.</aside>
+    <div class="body">
+      <p class="hv">Every data team has a story about the column that got renamed on a Friday. The pull request looked harmless, the tests passed, and on Monday three dashboards and a pricing model were quietly wrong.</p>
+      <p class="hv">FluxGuardian exists to catch that pull request before it merges. It reads the diff, works out which tables and columns change, and asks the lineage graph a simple question: who depends on this?</p>
+      <h2 class="hv">Reading the diff</h2>
+      <p class="hv">The first step is cheap and boring on purpose. A parser walks the migration files and the ORM models in the pull request and produces a list of changes: dropped, renamed, retyped. No model is involved yet.</p>
+      <pre><code>change = { table: "users", column: "email", kind: "drop" }
+impact = lineage.downstream(change, depth=3)</code></pre>
+      <h2 class="hv">Asking the graph</h2>
+      <p class="hv">OpenMetadata already knows the lineage. FluxGuardian walks it three hops out and collects every pipeline, dashboard and model on the way, with its owner and whether it holds personal data.</p>
+      <blockquote class="hv">The fastest review is the one that already knows who to ask.</blockquote>
+      <p class="hv">Only then does Claude write. It gets the change, the blast radius and the owners, and it writes the comment a careful senior engineer would: what breaks, who to tell and a safe order to migrate in.</p>
+      <h2 class="hv">Why it stays under ten seconds</h2>
+      <p class="hv">Parsing is local, lineage calls run in parallel and are cached per commit, and the model sees a short, structured brief instead of the whole repository. 181 tests keep each of those steps honest.</p>
+    </div>
+  </section>
+  <a class="next" href="#writing" data-go="writing"><small>Next</small><b class="hv">Four days, one graph: building FirstDomino →</b></a>
+</main>
+
+<!-- ============================== CONTACT (every page) ============================== -->
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <h2 id="contact-h" class="disp hv rv">Let's build<span class="o">.</span></h2>
+  <div class="row">
+    <div class="say rv">
+      <a class="pill" href="mailto:asm16092003@gmail.com">Say hello <span class="arrow">→</span></a>
+      <button class="pill ghost" type="button" id="copy">Copy email</button>
+      <span class="addr" id="addr">asm16092003@gmail.com</span>
+    </div>
+    <div class="soc rv"><a href="https://www.linkedin.com/in/ajays16/">LinkedIn</a><a href="https://github.com/AjaySingh-a">GitHub</a><a href="/Ajay_Singh_Resume.pdf">Resume</a></div>
+  </div>
+  <div class="giant" aria-label="Ajay Singh"><span style="--k:0"><i>A</i></span><span style="--k:1"><i>j</i></span><span style="--k:2"><i>a</i></span><span style="--k:3"><i>y</i></span><span style="--k:4"><i>&nbsp;</i></span><span style="--k:5"><i>S</i></span><span style="--k:6"><i>i</i></span><span style="--k:7"><i>n</i></span><span style="--k:8"><i>g</i></span><span style="--k:9"><i>h</i></span></div>
+</section>
+<footer><span>© 2026 Ajay Singh · Made in Delhi</span><span>Connaught Place photo: Vladislav Bezrukov, CC BY 2.0, via Wikimedia Commons</span></footer>
+
+<div class="peek" id="peek" aria-hidden="true"><div class="reel" id="reel"></div><span class="tag" id="peektag"></span></div>
+
+<script src="/lib/gsap.min.js"></script>
+<script src="/lib/ScrollTrigger.min.js"></script>
+<script src="/lib/lenis.min.js"></script>
+<script src="/js/site.js"></script>
+</body>
 </html>

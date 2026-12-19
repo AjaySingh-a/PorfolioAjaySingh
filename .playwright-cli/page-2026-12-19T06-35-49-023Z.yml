@@ -1,0 +1,290 @@
+- generic [active] [ref=e1]:
+  - generic [aria-hidden]:
+    - generic: Work.
+  - banner [ref=e2]:
+    - link "Ajay Singh, home" [ref=e3]:
+      - /url: "#home"
+      - text: as.
+    - navigation "Main" [ref=e4]:
+      - link "Work" [ref=e5]:
+        - /url: "#work"
+      - link "About" [ref=e6]:
+        - /url: "#about"
+      - link "Writing" [ref=e7]:
+        - /url: "#writing"
+      - link "Contact" [ref=e8]:
+        - /url: "#contact"
+  - main [ref=e9]:
+    - generic [ref=e10]:
+      - heading "Ajay Singh" [level=1] [ref=e12]
+      - generic [ref=e13]:
+        - paragraph [ref=e14]: Software engineer in Delhi. I build AI agents and full-stack products that real people use.
+        - paragraph [ref=e15]:
+          - generic [ref=e17]: Move your mouse. Something lives here.
+        - link "See the work →" [ref=e18]:
+          - /url: "#work"
+          - text: See the work
+          - generic [ref=e19]: →
+    - region "What I work on" [ref=e20]:
+      - generic [ref=e21]:
+        - generic [ref=e22]: Spring Boot ✦
+        - generic [ref=e23]: React Native ✦
+        - generic [ref=e24]: Agentic AI ✦
+        - generic [ref=e25]: Claude & MCP ✦
+        - generic [ref=e26]: RAG ✦
+        - generic [ref=e27]: AWS ✦
+        - generic [ref=e28]: PostgreSQL ✦
+        - generic [ref=e29]: Spring Boot ✦
+        - generic [ref=e30]: React Native ✦
+        - generic [ref=e31]: Agentic AI ✦
+        - generic [ref=e32]: Claude & MCP ✦
+        - generic [ref=e33]: RAG ✦
+        - generic [ref=e34]: AWS ✦
+        - generic [ref=e35]: PostgreSQL ✦
+    - region [ref=e36]:
+      - heading "Hi, I'm Ajay." [level=2] [ref=e37]
+      - generic [ref=e38]:
+        - paragraph [ref=e39]: "I like the moment software meets real people: a pull request that must not break production, a billboard booked from a phone, a button a seventy-year-old can press with confidence."
+        - paragraph [ref=e40]: I'm a Software Engineer at Inspiring Seniors Foundation, leading the ISF mobile app, the website and the complete AWS setup and migration. Before that I was a Software Developer at Adbook Communication, where I built the MVP backend for OOTER in Java Spring Boot and PostgreSQL.
+      - generic [ref=e41]:
+        - generic [ref=e42]:
+          - generic [ref=e43]: "181"
+          - generic [ref=e44]: passing tests behind FluxGuardian
+        - generic [ref=e45]:
+          - generic [ref=e46]: <10s
+          - generic [ref=e47]: to a safe 3-step migration plan
+        - generic [ref=e48]:
+          - generic [ref=e49]: "3"
+          - generic [ref=e50]: "platforms wired into ISF: Zoho, Razorpay, WATI"
+        - generic [ref=e51]:
+          - generic [ref=e52]: "4"
+          - generic [ref=e53]: "services in OOTER: Supabase, Cloudinary, Razorpay, Maps"
+    - region [ref=e54]:
+      - generic [ref=e55]:
+        - heading "Things I've built" [level=2] [ref=e56]
+        - link "Every project →" [ref=e58]:
+          - /url: "#work"
+          - text: Every project
+          - generic [ref=e59]: →
+      - article [ref=e60]:
+        - generic [ref=e61]:
+          - generic [ref=e62]:
+            - generic [ref=e63]:
+              - generic [ref=e64]: "2026"
+              - generic [ref=e65]: ·Matchmaking
+              - generic [ref=e66]: ·Launching next month
+            - heading "Sama Matrimony" [level=3] [ref=e67]
+            - paragraph [ref=e68]: A private, founder-led matchmaking service. A person verifies every profile, photos stay hidden by default and contact details are shared only when both sides say yes.
+            - generic [ref=e69]:
+              - generic [ref=e70]:
+                - generic [ref=e71]: 48 hrs
+                - text: to verify a profile
+              - generic [ref=e72]:
+                - generic [ref=e73]: 2-way
+                - text: consent before contact
+            - link "Preview the site ↗" [ref=e75]:
+              - /url: https://staging.samamatrimony.com/
+          - generic [ref=e77]:
+            - generic [ref=e78]: samamatrimony.com
+            - 'img "Sama Matrimony home page: a trusted, private matchmaking experience" [ref=e84]'
+      - article [ref=e86]:
+        - generic [ref=e87]:
+          - generic [ref=e88]:
+            - generic [ref=e89]:
+              - generic [ref=e90]: Jan 2026 – now
+              - generic [ref=e91]: ·Software Engineer
+            - heading "Inspiring Seniors" [level=3] [ref=e92]
+            - paragraph [ref=e93]: I lead the ISF mobile app, with AI-enabled tools and senior-friendly features, and run the website. I customised the CRM, wired in Zoho, Razorpay and WATI, and led the complete AWS setup and migration.
+            - generic [ref=e94]:
+              - generic [ref=e95]:
+                - generic [ref=e96]: "3"
+                - text: platforms integrated
+              - generic [ref=e97]:
+                - generic [ref=e98]: AWS
+                - text: setup and migration
+            - link "Visit the site ↗" [ref=e100]:
+              - /url: https://inspiringseniors.org/
+          - generic [ref=e102]:
+            - generic [ref=e103]: inspiringseniors.org
+            - 'img "Inspiring Seniors Foundation home page: purposeful engagement" [ref=e109]'
+      - article [ref=e111]:
+        - generic [ref=e112]:
+          - generic [ref=e113]:
+            - generic [ref=e114]:
+              - generic [ref=e115]: "2026"
+              - generic [ref=e116]: ·Graph Hacks
+              - generic [ref=e117]: ·FalkorDB
+            - heading "FirstDomino" [level=3] [ref=e118]
+            - paragraph [ref=e119]: Rebuilds a patient's medication story as a graph and spots prescribing cascades, where a side effect is mistaken for a new illness and treated with another medicine.
+            - generic [ref=e120]:
+              - generic [ref=e121]:
+                - generic [ref=e122]: 12/12
+                - text: synthetic cases agree
+              - generic [ref=e123]:
+                - generic [ref=e124]: "1"
+                - text: question asked
+            - generic [ref=e125]:
+              - link "Live app ↗" [ref=e126]:
+                - /url: https://firstdomino-web.vercel.app
+              - link "Source" [ref=e127]:
+                - /url: https://github.com/AjaySingh-a/firstdomino
+          - generic [ref=e129]:
+            - generic [ref=e130]: firstdomino-web.vercel.app
+            - img "FirstDomino medication timeline, a dashed arc turning solid as the missing fact is answered" [ref=e136]
+      - article [ref=e137]:
+        - generic [ref=e138]:
+          - generic [ref=e139]:
+            - generic [ref=e140]:
+              - generic [ref=e141]: Python
+              - generic [ref=e142]: ·FastAPI
+              - generic [ref=e143]: ·Claude AI
+              - generic [ref=e144]: ·React
+            - heading "FluxGuardian" [level=3] [ref=e145]
+            - paragraph [ref=e146]: An AI-powered GitHub App that reads every pull request with a SQL schema change and posts its blast radius, PII and owner impact before merge, with a safe 3-step migration plan from Claude and OpenMetadata lineage.
+            - generic [ref=e147]:
+              - generic [ref=e148]:
+                - generic [ref=e149]: "181"
+                - text: passing tests
+              - generic [ref=e150]:
+                - generic [ref=e151]: <10s
+                - text: to a migration plan
+            - generic [ref=e152]:
+              - link "Watch demo ↗" [ref=e153]:
+                - /url: https://www.youtube.com/watch?v=HPYZcWkim9w
+              - link "Source" [ref=e154]:
+                - /url: https://github.com/AjaySingh-a/fluxguardian
+          - generic [ref=e156]:
+            - generic [ref=e157]: fluxguardian · overview
+            - img "FluxGuardian overview listing pull requests flagged as breaking" [ref=e163]
+      - article [ref=e164]:
+        - generic [ref=e165]:
+          - generic [ref=e166]:
+            - generic [ref=e167]:
+              - generic [ref=e168]: MCP server
+              - generic [ref=e169]: ·Slack bot
+              - generic [ref=e170]: ·GitHub App
+            - heading "Inside Claude" [level=3] [ref=e171]
+            - paragraph [ref=e172]: "FluxGuardian works in three places from one FastAPI backend: a GitHub App with JWT and HMAC webhooks, a Slack bot, and an MCP server, so you can ask Claude Desktop what breaks if you drop a column."
+            - link "How it works ↗" [ref=e174]:
+              - /url: https://github.com/AjaySingh-a/fluxguardian
+          - generic [ref=e176]:
+            - generic [ref=e177]: Claude Desktop
+            - img "Claude Desktop using FluxGuardian tools on a dropped column" [ref=e183]
+      - article [ref=e184]:
+        - generic [ref=e185]:
+          - generic [ref=e186]:
+            - generic [ref=e187]:
+              - generic [ref=e188]: React Native
+              - generic [ref=e189]: ·TypeScript
+              - generic [ref=e190]: ·Spring Boot
+            - heading "OOTER" [level=3] [ref=e191]
+            - paragraph [ref=e192]: A multi-vendor marketplace for outdoor advertising, with real-time booking and dynamic pricing. Supabase, Cloudinary, Razorpay and Google Maps, JWT security, microservices with caching and offline mobile support.
+            - generic [ref=e193]:
+              - link "Get it on Play ↗" [ref=e194]:
+                - /url: https://play.google.com/store/apps/details?id=com.ooter.app
+              - link "Website ↗" [ref=e195]:
+                - /url: https://ooterapp.in
+          - generic [ref=e198]:
+            - img "OOTER" [ref=e200]
+            - generic [ref=e202]: Find a billboard near you
+            - generic [ref=e203]: Search city or area
+            - generic [ref=e204]:
+              - generic [ref=e205]: Delhi
+              - generic [ref=e207]: Mumbai
+              - generic [ref=e209]: Goa
+              - generic [ref=e211]: Bangalore
+            - generic [ref=e213]: Book a site
+    - region [ref=e214]:
+      - generic [ref=e215]:
+        - heading "One push, five chapters" [level=2] [ref=e216]
+        - paragraph [ref=e217]: "Every job knocked over the next. Push the first domino: the chain pauses on each chapter so you can read it. Tap any fallen domino to go back to it."
+      - generic [ref=e218]:
+        - generic [ref=e219]: "2019"
+        - generic [ref=e220]:
+          - generic [ref=e221]: Five chapters
+          - generic [ref=e222]: From Kendriya Vidyalaya in 2019 to Inspiring Seniors Foundation in 2026. The last domino is still standing.
+        - generic [ref=e223]: 0 / 5
+      - generic [ref=e225]:
+        - button "2019, Kendriya Vidyalaya" [ref=e227]
+        - button "2021, NIET, Noida" [ref=e231]
+        - button "2025, Adbook Communication" [ref=e235]
+        - button "2026, Inspiring Seniors Foundation" [ref=e239]
+        - button "Next, Your team?" [ref=e243]
+        - generic [ref=e247]: "2019"
+        - generic [ref=e248]: "2021"
+        - generic [ref=e249]: "2025"
+        - generic [ref=e250]: "2026"
+        - generic [ref=e251]: Next
+      - button "Push the first domino" [ref=e253]
+    - region [ref=e254]:
+      - generic [ref=e255]:
+        - heading "Build logs" [level=2] [ref=e256]
+        - link "All writing →" [ref=e258]:
+          - /url: "#writing"
+          - text: All writing
+          - generic [ref=e259]: →
+      - list [ref=e260]:
+        - listitem [ref=e261]:
+          - link "AI How FluxGuardian reviews a schema change in under ten seconds 7 min →" [ref=e262]:
+            - /url: "#post-fluxguardian"
+            - generic [ref=e263]: AI
+            - generic [ref=e264]: How FluxGuardian reviews a schema change in under ten seconds
+            - generic [ref=e265]:
+              - text: 7 min
+              - generic [ref=e266]: →
+        - listitem [ref=e267]:
+          - 'link "Build log Four days, one graph: building FirstDomino at Graph Hacks 9 min →" [ref=e268]':
+            - /url: "#post-fluxguardian"
+            - generic [ref=e269]: Build log
+            - generic [ref=e270]: "Four days, one graph: building FirstDomino at Graph Hacks"
+            - generic [ref=e271]:
+              - text: 9 min
+              - generic [ref=e272]: →
+        - listitem [ref=e273]:
+          - link "AI Turning a GitHub app into tools Claude can use 6 min →" [ref=e274]:
+            - /url: "#post-fluxguardian"
+            - generic [ref=e275]: AI
+            - generic [ref=e276]: Turning a GitHub app into tools Claude can use
+            - generic [ref=e277]:
+              - text: 6 min
+              - generic [ref=e278]: →
+        - listitem [ref=e279]:
+          - link "Backend RBAC on day one for a marketplace that has to scale 6 min →" [ref=e280]:
+            - /url: "#post-fluxguardian"
+            - generic [ref=e281]: Backend
+            - generic [ref=e282]: RBAC on day one for a marketplace that has to scale
+            - generic [ref=e283]:
+              - text: 6 min
+              - generic [ref=e284]: →
+  - region [ref=e285]:
+    - heading "Let's build." [level=2] [ref=e286]:
+      - text: Let's build
+      - generic [ref=e287]: .
+    - generic [ref=e288]:
+      - generic [ref=e289]:
+        - link "Say hello →" [ref=e290]:
+          - /url: mailto:asm16092003@gmail.com
+          - text: Say hello
+          - generic [ref=e291]: →
+        - button "Copy email" [ref=e292]
+        - generic [ref=e293]: asm16092003@gmail.com
+      - generic [ref=e294]:
+        - link "LinkedIn" [ref=e295]:
+          - /url: https://www.linkedin.com/in/ajays16/
+        - link "GitHub" [ref=e296]:
+          - /url: https://github.com/AjaySingh-a
+        - link "Resume" [ref=e297]:
+          - /url: /Ajay_Singh_Resume.pdf
+    - generic "Ajay Singh" [ref=e298]:
+      - generic [ref=e299]: A
+      - generic [ref=e301]: j
+      - generic [ref=e303]: a
+      - generic [ref=e305]: "y"
+      - generic [ref=e309]: S
+      - generic [ref=e311]: i
+      - generic [ref=e313]: "n"
+      - generic [ref=e315]: g
+      - generic [ref=e317]: h
+  - contentinfo [ref=e319]:
+    - generic [ref=e320]: © 2026 Ajay Singh · Made in Delhi
+    - generic [ref=e321]: "Connaught Place photo: Vladislav Bezrukov, CC BY 2.0, via Wikimedia Commons"
