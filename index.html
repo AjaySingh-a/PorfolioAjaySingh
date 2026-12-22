@@ -25,6 +25,7 @@
     <a href="#work" data-go="work">Work</a>
     <a href="#about" data-go="about">About</a>
     <a href="#writing" data-go="writing">Writing</a>
+    <a href="#play" data-play>Play</a>
     <a class="hide" href="#contact" data-scroll="contact">Contact</a>
   </nav>
 </header>
@@ -160,6 +161,35 @@
       <button class="pill ghost" id="reset" type="button" hidden>Stand them back up</button>
       <a class="pill light" id="talk" href="mailto:asm16092003@gmail.com?subject=Let%27s%20talk" hidden>Talk to me</a>
       <span class="msg" id="cm"></span>
+    </div>
+  </section>
+
+  <section class="play" id="play" aria-labelledby="play-h">
+    <div class="head">
+      <h2 id="play-h" class="disp hv rv">Squash the bugs</h2>
+      <p class="how hv rv">Bugs are crawling through a FluxGuardian file towards production. Steer the caterpillar to eat them before they ship. Every bug you eat turns a test green. FluxGuardian ships with 181. Can you get there?</p>
+    </div>
+    <div class="hud rv" aria-live="polite">
+      <div><b id="gs">0</b><span>tests green</span></div>
+      <div><b id="gc">×1</b><span>combo</span></div>
+      <div><b id="gl"><i></i><i></i><i></i></b><span>deploys left</span></div>
+      <div><b id="gb">0</b><span>your best</span></div>
+    </div>
+    <div class="board" id="board" data-ui tabindex="0" aria-label="Game board. Move the mouse, drag a finger or use the arrow keys to steer the caterpillar.">
+      <div class="code" id="gcode" aria-hidden="true"></div>
+      <div class="prod" aria-hidden="true"><span>production</span></div>
+      <canvas id="gcv" aria-hidden="true"></canvas>
+      <div class="over" id="gover">
+        <div class="card-o">
+          <h3 id="gt">Ready to review?</h3>
+          <p id="gm">Move your mouse over the file, drag a finger, or use the arrow keys. Bugs that reach production cost a deploy. Eat bugs back to back for a combo. Green leaves slow every bug down.</p>
+          <div class="btns">
+            <button class="pill" type="button" id="gstart">Start hunting</button>
+            <button class="pill ghost" type="button" id="gshare" hidden>Share my score</button>
+            <a class="pill ghost" id="ghire" href="mailto:asm16092003@gmail.com?subject=I%20played%20your%20bug%20game" hidden>Say hello</a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 

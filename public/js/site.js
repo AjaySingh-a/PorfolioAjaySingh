@@ -102,7 +102,7 @@ const bug = (function () {
       b.x = a.x + dx / d * GAP; b.y = a.y + dy / d * GAP;
     }
     hover += (hoverT - hover) * .15;
-    if (++fc % 8 === 0) { const el = document.elementFromPoint(h.x, h.y); dark = !!(el && el.closest('.dark,.c1,.c2,.c4,.c5,.c6,.curtain,.win,.phone,.mini')); INK = dark ? '#efebe3' : '#121110'; }
+    if (++fc % 8 === 0) { const el = document.elementFromPoint(h.x, h.y); dark = !!(el && el.closest('.dark,.c1,.c2,.c4,.c5,.c6,.curtain,.win,.phone,.mini,.board')); INK = dark ? '#efebe3' : '#121110'; }
     draw(); requestAnimationFrame(frame);
   }
   function draw() {
@@ -318,6 +318,244 @@ $('#subform').addEventListener('submit', e => {
 });
 
 /* ------------------------------------------------ router, curtain and motion ------------------------------------------------ */
+
+/* ------------------------------------------------ game: squash the bugs ------------------------------------------------ */
+const game = (function () {
+  const board = $('#board'); if (!board) return { layout() {} };
+  const cv = $('#gcv'), g = cv.getContext('2d'), over = $('#gover');
+  const CODE = [
+    ['c', '// fluxguardian/src/review.ts'],
+    ['', '<k>export async function</k> reviewMigration(pr) {'],
+    ['', '  <k>const</k> diff = <k>await</k> github.getDiff(pr.number);'],
+    ['', '  <k>const</k> changes = parseSchema(diff);'],
+    ['', '  <k>for</k> (<k>const</k> change <k>of</k> changes) {'],
+    ['', '    <k>const</k> risk = <k>await</k> scoreRisk(change);'],
+    ['', '    <k>if</k> (risk.level === <s>\'high\'</s>) {'],
+    ['', '      <k>await</k> slack.alert(pr.author, risk.reason);'],
+    ['', '      <k>return</k> plan.threeStep(change);'],
+    ['', '    }'],
+    ['', '  }'],
+    ['', '  <k>await</k> checks.pass(pr, <s>`safe to merge`</s>);'],
+    ['', '  <k>return</k> { ok: <k>true</k> };'],
+    ['', '}']
+  ];
+  $('#gcode').innerHTML = CODE.map((l, i) => `<div class="ln${l[0] ? ' c' : ''}"><i>${i + 1}</i><span>${l[1].replace(/<k>/g, '<b class="k">').replace(/<\/k>/g, '</b>').replace(/<s>/g, '<b class="s">').replace(/<\/s>/g, '</b>')}</span></div>`).join('');
+  const lines = $$('#gcode .ln');
+  const hud = { s: $('#gs'), c: $('#gc'), l: $$('#gl i'), b: $('#gb') };
+  let W = 0, H = 0, lanes = [], PROD = 46;
+  let best = +(store.get('as-bugs-best') || 0); hud.b.textContent = best;
+
+  const S = { mode: 'demo', score: 0, lives: 3, combo: 1, lastEat: -9, t: 0, spawnIn: 1, leafIn: 8, slowUntil: -9, bugs: [], fx: [], leaf: null };
+  const cat = { segs: [], len: 10, tx: 0, ty: 0 };
+  const keys = {};
+  let visible = false, raf = 0, last = 0;
+
+  function layout() {
+    const r = board.getBoundingClientRect(); if (!r.width) return;
+    W = r.width; H = r.height; PROD = innerWidth <= 900 ? 30 : 46;
+    cv.width = W * DPR; cv.height = H * DPR;
+    lanes = lines.slice(1).map(el => { const q = el.getBoundingClientRect(); return q.top - r.top + q.height / 2; });
+    if (!cat.segs.length) { cat.tx = W * .5; cat.ty = H * .5; for (let i = 0; i < 40; i++) cat.segs.push({ x: W * .5 - i * 9, y: H * .5 }); }
+  }
+  new ResizeObserver(layout).observe(board);
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) kick(); else if (S.mode === 'play') pause(); }, { threshold: .15 }).observe(board);
+  document.addEventListener('visibilitychange', () => { if (document.hidden && S.mode === 'play') pause(); });
+
+  // steering: mouse goes where you point; a finger steers from just above it so you can see the head
+  function aim(e) {
+    const r = board.getBoundingClientRect();
+    cat.tx = e.clientX - r.left; cat.ty = e.clientY - r.top - (e.pointerType === 'touch' ? 56 : 0);
+  }
+  board.addEventListener('pointermove', e => { if (S.mode === 'play') aim(e); });
+  board.addEventListener('pointerdown', e => { if (S.mode === 'play') { aim(e); board.setPointerCapture?.(e.pointerId); } });
+  board.addEventListener('pointerenter', () => { if (S.mode === 'play') document.documentElement.classList.add('gaming'); });
+  board.addEventListener('pointerleave', () => { if (FINE) document.documentElement.classList.remove('gaming'); });
+  board.addEventListener('keydown', e => {
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key) && S.mode === 'play') { keys[e.key] = 1; e.preventDefault(); }
+    if ((e.key === 'Enter' || e.key === ' ') && S.mode !== 'play') { e.preventDefault(); start(); }
+  });
+  board.addEventListener('keyup', e => { delete keys[e.key]; });
+
+  function setLives() { hud.l.forEach((el, i) => el.classList.toggle('gone', i >= S.lives)); }
+  function bump(el) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); setTimeout(() => el.classList.remove('bump'), 350); }
+  function laneFlash(li, cls) { const el = lines[li + 1]; if (!el) return; el.classList.remove('fail', 'pass'); el.classList.add(cls); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove(cls), cls === 'pass' ? 700 : 1100); }
+
+  function start() {
+    Object.assign(S, { mode: 'play', score: 0, lives: 3, combo: 1, lastEat: -9, t: 0, spawnIn: .6, leafIn: 9, slowUntil: -9, bugs: [], fx: [], leaf: null });
+    cat.len = 10; hud.s.textContent = '0'; hud.c.textContent = '×1'; setLives();
+    over.classList.add('off'); board.classList.add('playing'); board.focus({ preventScroll: true });
+    const hr = $('.hud').getBoundingClientRect(); if (hr.top < 70 || board.getBoundingClientRect().bottom > innerHeight) { const y = scrollY + hr.top - 80; if (lenis) lenis.scrollTo(y, { duration: .8, force: true }); else scrollTo(0, y); }
+    if (!FINE) document.documentElement.classList.add('gaming');
+    const r = board.getBoundingClientRect(); if (ptr.x > r.left && ptr.x < r.right && ptr.y > r.top && ptr.y < r.bottom) { cat.tx = ptr.x - r.left; cat.ty = ptr.y - r.top; document.documentElement.classList.add('gaming'); }
+    kick();
+  }
+  function pause() {
+    S.mode = 'paused'; board.classList.remove('playing'); document.documentElement.classList.remove('gaming');
+    show('Paused.', `${S.score} tests green so far, ${S.lives} ${S.lives === 1 ? 'deploy' : 'deploys'} left.`, 'Keep hunting', false);
+  }
+  function resume() { S.mode = 'play'; over.classList.add('off'); board.classList.add('playing'); if (!FINE) document.documentElement.classList.add('gaming'); kick(); }
+  function end() {
+    S.mode = 'over'; board.classList.remove('playing'); document.documentElement.classList.remove('gaming');
+    const s = S.score, record = s > best;
+    if (record) { best = s; store.set('as-bugs-best', s); hud.b.textContent = s; bump(hud.b); }
+    const [title, line] =
+      s >= 181 ? ['181 green.', 'That is the whole FluxGuardian suite. You review like you are on the team already. Say hello?'] :
+      s >= 90 ? ['Senior energy.', `${s} tests green. You stopped most of it before production. ${181 - s} more and you match FluxGuardian.`] :
+      s >= 30 ? ['Shipped on a Friday.', `${s} tests green, and a few bugs got through. Bold. Try for ${s >= 60 ? 90 : 60}.`] :
+                ['Rolled back.', `${s} tests green. Production is on fire, but you found the logs. The combo is the trick: eat bugs back to back.`];
+    show(title, (record && s > 0 ? 'New best! ' : '') + line, 'Play again', true);
+  }
+  function show(title, msg, cta, done) {
+    $('#gt').textContent = title; $('#gm').textContent = msg; $('#gstart').textContent = cta;
+    $('#gshare').hidden = !done || S.score === 0; $('#ghire').hidden = !done; $('#gshare').textContent = 'Share my score';
+    over.classList.remove('off');
+  }
+  $('#gstart').addEventListener('click', () => (S.mode === 'paused' ? resume() : start()));
+  $('#gshare').addEventListener('click', async () => {
+    const text = `I turned ${S.score} tests green squashing bugs on Ajay Singh's portfolio. Beat me:`, url = 'https://porfolio-ajay-singh.vercel.app/#play';
+    try {
+      if (navigator.share && !FINE) { await navigator.share({ text, url }); return; }
+      await navigator.clipboard.writeText(text + ' ' + url); $('#gshare').textContent = 'Copied. Paste it anywhere';
+    } catch (e) { $('#gshare').textContent = 'Could not copy'; }
+  });
+
+  function spawn() {
+    const d = Math.min(1, S.t / 100), li = Math.floor(Math.random() * lanes.length);
+    const fast = S.mode === 'play' && Math.random() < .12 + d * .22;
+    const cross = (fast ? .55 : 1) * (9.5 - d * 5.2) * (W / 1100) ** .35;
+    S.bugs.push({ li, x: -18, y: lanes[li], v: (W - PROD) / cross, ph: Math.random() * 6, fast, r: fast ? 10 : 12.5, dead: 0 });
+    if (S.mode === 'play') laneFlash(li, 'fail');
+  }
+  function eat(b) {
+    b.dead = 1;
+    const quick = S.t - S.lastEat < 1.4; S.combo = quick ? Math.min(S.combo + 1, 5) : 1; S.lastEat = S.t;
+    const pts = (b.fast ? 2 : 1) * S.combo;
+    S.score += pts; cat.len = Math.min(cat.len + 1, 40);
+    hud.s.textContent = S.score; bump(hud.s); hud.c.textContent = '×' + S.combo; if (quick) bump(hud.c);
+    laneFlash(b.li, 'pass');
+    burst(b.x, b.y, '#c9d6b4', 10); S.fx.push({ k: 'txt', x: b.x, y: b.y - 14, s: '+' + pts + (S.combo > 1 ? '  ×' + S.combo : ''), a: 1 });
+  }
+
+  function burst(x, y, col, n) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, sp = 60 + Math.random() * 160; S.fx.push({ k: 'dot', x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, a: 1, col }); } }
+
+  function step(dt) {
+    S.t += dt;
+    const playing = S.mode === 'play', demo = S.mode !== 'play';
+    // where the head wants to go: the player, or in demo mode the nearest bug
+    if (demo) {
+      let near = null, nd = 1e9; S.bugs.forEach(b => { const d = Math.hypot(b.x - cat.segs[0].x, b.y - cat.segs[0].y); if (!b.dead && d < nd) { nd = d; near = b; } });
+      if (near) { cat.tx = near.x + 30; cat.ty = near.y; }
+    } else {
+      const kx = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0), ky = (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0);
+      if (kx || ky) { cat.tx = cat.segs[0].x + kx * 60; cat.ty = cat.segs[0].y + ky * 60; }
+    }
+    cat.tx = Math.max(12, Math.min(W - 12, cat.tx)); cat.ty = Math.max(12, Math.min(H - 12, cat.ty));
+    const h = cat.segs[0], k = demo ? .06 : (FINE ? .32 : .25);
+    let mx = (cat.tx - h.x) * k, my = (cat.ty - h.y) * k; const m = Math.hypot(mx, my), cap = demo ? 4 : 26;
+    if (m > cap) { mx = mx / m * cap; my = my / m * cap; }
+    h.x += mx; h.y += my;
+    for (let i = 1; i < cat.segs.length; i++) { const a = cat.segs[i - 1], b = cat.segs[i], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1; b.x = a.x + dx / d * 9; b.y = a.y + dy / d * 9; }
+
+    // spawning gets quicker as the round goes on
+    S.spawnIn -= dt;
+    if (S.spawnIn <= 0) { spawn(); const d = Math.min(1, S.t / 100); S.spawnIn = playing ? (1.25 - d * .8) * (.7 + Math.random() * .6) : 1.6; }
+    if (playing) {
+      S.leafIn -= dt;
+      if (S.leafIn <= 0 && !S.leaf) { S.leaf = { x: 60 + Math.random() * (W - PROD - 120), y: lanes[Math.floor(Math.random() * lanes.length)], life: 5 }; S.leafIn = 11 + Math.random() * 6; }
+      if (S.leaf) {
+        S.leaf.life -= dt;
+        if (Math.hypot(S.leaf.x - h.x, S.leaf.y - h.y) < 30) { S.slowUntil = S.t + 4; S.score += 5; hud.s.textContent = S.score; bump(hud.s); burst(S.leaf.x, S.leaf.y, '#c9d6b4', 16); S.fx.push({ k: 'txt', x: S.leaf.x, y: S.leaf.y - 16, s: '+5  code review: bugs slowed', a: 1 }); S.leaf = null; }
+        else if (S.leaf.life <= 0) S.leaf = null;
+      }
+    }
+    const slow = S.t < S.slowUntil ? .45 : 1;
+    S.bugs.forEach(b => {
+      if (b.dead) return;
+      b.x += b.v * dt * slow; b.ph += dt * (b.fast ? 18 : 12); b.y = lanes[b.li] + Math.sin(b.ph * .35) * 4;
+      if (Math.hypot(b.x - h.x, b.y - h.y) < b.r + (playing ? 17 : 12)) { if (playing) eat(b); else { b.dead = 1; burst(b.x, b.y, '#c9d6b4', 6); } return; }
+      if (b.x > W - PROD + 6) {
+        b.dead = 1;
+        if (playing) {
+          S.lives--; setLives(); S.combo = 1; hud.c.textContent = '×1';
+          board.classList.remove('hit'); void board.offsetWidth; board.classList.add('hit');
+          burst(W - PROD, b.y, '#ff5418', 14); S.fx.push({ k: 'txt', x: W - PROD - 150, y: b.y - 16, s: 'bug in production', a: 1 });
+          if (S.lives <= 0) end();
+        }
+      }
+    });
+    S.bugs = S.bugs.filter(b => !b.dead);
+    S.fx.forEach(f => { f.a -= dt * (f.k === 'txt' ? .9 : 2.2); if (f.k === 'dot') { f.x += f.vx * dt; f.y += f.vy * dt; f.vx *= .92; f.vy *= .92; } else f.y -= 26 * dt; });
+    S.fx = S.fx.filter(f => f.a > 0);
+  }
+
+  function drawBug(b) {
+    const leg = Math.sin(b.ph) * 2.6, c = b.fast ? '#7b8cff' : '#ff5418', dk = b.fast ? '#3a4bd0' : '#b83a0c', r = b.r;
+    g.save(); g.translate(b.x, b.y);
+    g.strokeStyle = '#efebe3'; g.lineWidth = 1.5; g.lineCap = 'round';
+    for (const s of [-1, 1]) for (let j = 0; j < 3; j++) {
+      const ox = -r * .55 + j * r * .55, sw = (j % 2 ? leg : -leg);
+      g.beginPath(); g.moveTo(ox, s * r * .45); g.lineTo(ox - 3 + sw, s * (r * .95)); g.lineTo(ox - 7 + sw, s * (r * 1.25)); g.stroke();
+    }
+    g.beginPath(); g.moveTo(r * 1.25, -2); g.quadraticCurveTo(r * 1.7, -4, r * 2, -8 - leg * .5); g.moveTo(r * 1.25, 2); g.quadraticCurveTo(r * 1.7, 4, r * 2, 8 + leg * .5); g.stroke();
+    g.fillStyle = dk; g.beginPath(); g.arc(r * .95, 0, r * .48, 0, 6.29); g.fill();
+    g.fillStyle = c; g.beginPath(); g.ellipse(-r * .1, 0, r, r * .78, 0, 0, 6.29); g.fill();
+    g.strokeStyle = dk; g.lineWidth = 1.6; g.beginPath(); g.moveTo(r * .85, 0); g.lineTo(-r * 1.05, 0); g.stroke();
+    g.fillStyle = dk; for (const [sx, sy] of [[-.35, -.38], [.2, -.32], [-.35, .38], [.2, .32]]) { g.beginPath(); g.arc(sx * r, sy * r, r * .14, 0, 6.29); g.fill(); }
+    g.fillStyle = '#ffffff55'; g.beginPath(); g.ellipse(-r * .3, -r * .35, r * .35, r * .16, -.3, 0, 6.29); g.fill();
+    g.restore();
+  }
+  function drawLeaf(l) {
+    const p = 1 + Math.sin(S.t * 6) * .08, a = Math.min(1, l.life * 2);
+    g.save(); g.translate(l.x, l.y); g.rotate(-.5); g.scale(p, p); g.globalAlpha = a;
+    g.fillStyle = '#c9d6b4'; g.beginPath(); g.moveTo(-16, 0); g.quadraticCurveTo(0, -14, 16, 0); g.quadraticCurveTo(0, 14, -16, 0); g.fill();
+    g.strokeStyle = '#121110'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(-14, 0); g.lineTo(14, 0); g.stroke();
+    g.restore();
+  }
+  function drawCat() {
+    const segs = cat.segs, n = cat.len, slow = S.t < S.slowUntil;
+    g.lineCap = 'round';
+    for (let i = 2; i < n - 1; i++) {
+      const a = segs[i - 1], b = segs[i + 1], s = segs[i]; let tx = a.x - b.x, ty = a.y - b.y; const d = Math.hypot(tx, ty) || 1; tx /= d; ty /= d;
+      const r = Math.max(3, 7.4 - i * .12);
+      for (const side of [-1, 1]) { const sw = Math.sin(S.t * 14 + i * 1.1 + (side > 0 ? 3.14 : 0)); g.strokeStyle = '#efebe3'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(s.x, s.y); g.lineTo(s.x - ty * side * (r + 8) + tx * sw * 4, s.y + tx * side * (r + 8) + ty * sw * 4); g.stroke(); }
+    }
+    for (let i = n - 1; i >= 0; i--) {
+      const s = segs[i], r = i === 0 ? 10 : Math.max(3.2, 8 - i * .12);
+      g.fillStyle = i === 0 ? '#efebe3' : (i % 2 ? (slow ? '#c9d6b4' : '#ff5418') : '#efebe3');
+      g.beginPath(); g.arc(s.x, s.y, r, 0, 6.29); g.fill();
+    }
+    const h = segs[0], n1 = segs[1]; let fx = h.x - n1.x, fy = h.y - n1.y; const d = Math.hypot(fx, fy) || 1; fx /= d; fy /= d;
+    for (const side of [-1, 1]) {
+      const px = -fy * side, py = fx * side;
+      g.strokeStyle = '#efebe3'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(h.x + fx * 7 + px * 3, h.y + fy * 7 + py * 3); g.quadraticCurveTo(h.x + fx * 16 + px * 8, h.y + fy * 16 + py * 8, h.x + fx * 22 + px * 14, h.y + fy * 22 + py * 14); g.stroke();
+      g.fillStyle = '#ff5418'; g.beginPath(); g.arc(h.x + fx * 22 + px * 14, h.y + fy * 22 + py * 14, 2.4, 0, 6.29); g.fill();
+      g.fillStyle = '#121110'; g.beginPath(); g.arc(h.x + fx * 4 + px * 4.2, h.y + fy * 4 + py * 4.2, 1.8, 0, 6.29); g.fill();
+    }
+  }
+  function draw() {
+    g.setTransform(DPR, 0, 0, DPR, 0, 0); g.clearRect(0, 0, W, H);
+    if (S.leaf) drawLeaf(S.leaf);
+    S.bugs.forEach(drawBug);
+    drawCat();
+    S.fx.forEach(f => {
+      g.globalAlpha = Math.max(0, f.a);
+      if (f.k === 'dot') { g.fillStyle = f.col; g.beginPath(); g.arc(f.x, f.y, 2.6, 0, 6.29); g.fill(); }
+      else { g.fillStyle = '#efebe3'; g.font = '700 17px "Bricolage Grotesque", system-ui, sans-serif'; g.fillText(f.s, f.x, f.y); }
+    });
+    g.globalAlpha = 1;
+  }
+  function loop(now) {
+    raf = 0;
+    if (!visible || document.hidden || current !== 'home') { last = 0; return; }
+    const dt = last ? Math.min(.05, (now - last) / 1000) : 1 / 60; last = now;
+    if (S.mode !== 'paused' && !(RM && S.mode !== 'play')) step(dt);
+    draw();
+    raf = requestAnimationFrame(loop);
+  }
+  function kick() { if (!raf && W) { last = 0; raf = requestAnimationFrame(loop); } }
+  return { layout() { layout(); kick(); } };
+})();
+
 const VIEWS = ['home', 'work', 'about', 'writing', 'post-fluxguardian'];
 let current = null, lenis = null, ctx = null, cleanups = [];
 if (ANIM) {
@@ -332,7 +570,7 @@ function scrollTop() { if (lenis) lenis.scrollTo(0, { immediate: true, force: tr
 
 function mount(name) {
   const view = $(`[data-view="${name}"]`);
-  if (name === 'home') { dust.mount(); domino.layout(); }
+  if (name === 'home') { dust.mount(); domino.layout(); game.layout(); }
   if (!ANIM) return;
   ctx = gsap.context(() => {
     const scope = [view, $('#contact')];
@@ -365,6 +603,7 @@ function mount(name) {
       };
       gsap.ticker.add(tick); cleanups.push(() => gsap.ticker.remove(tick));
     }
+    if (name === 'home') ScrollTrigger.create({ trigger: '#play', start: 'top 40px', end: 'bottom 40px', toggleClass: { targets: '.bar', className: 'on-orange' } });
     if (name === 'about') gsap.fromTo('.city img', { yPercent: -12 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.city', start: 'top bottom', end: 'bottom top', scrub: true } });
     if (name === 'post-fluxguardian') gsap.fromTo('#progress', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: view, start: 'top top', end: 'bottom bottom', scrub: true } });
   });
@@ -397,18 +636,23 @@ function go(name) {
     .add(() => swap(name))
     .to('#curtain', { yPercent: -100, duration: .75, ease: 'expo.inOut' }, '+=.15');
 }
+function toPlay(instant) { const el = $('#play'); if (!el) return; const y = scrollY + el.getBoundingClientRect().top; if (lenis) { lenis.resize(); lenis.scrollTo(y, instant ? { immediate: true, force: true } : { duration: 1.6, force: true }); } else scrollTo(0, y); }
 document.addEventListener('click', e => {
+  const p = e.target.closest('[data-play]');
+  if (p) { e.preventDefault(); if (current === 'home') toPlay(); else { go('home'); setTimeout(toPlay, ANIM ? 1700 : 60); } return; }
   const a = e.target.closest('[data-go]');
   if (a) { e.preventDefault(); go(a.dataset.go); return; }
   const s = e.target.closest('[data-scroll]');
   if (s) { e.preventDefault(); const el = document.getElementById(s.dataset.scroll); if (lenis) lenis.scrollTo(el, { duration: 1.6 }); else el.scrollIntoView(); }
 });
-addEventListener('hashchange', () => { const n = location.hash.slice(1) || 'home'; if (n !== current) go(n); });
+addEventListener('hashchange', () => { const n = location.hash.slice(1) || 'home'; if (n === 'play') { if (current === 'home') toPlay(); else { go('home'); setTimeout(toPlay, ANIM ? 1700 : 60); } return; } if (n !== current) go(n); });
 
+const wantPlay = location.hash === '#play';
 swap(VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
 if (ANIM && current === 'home') {
   gsap.from('.hero-low > *', { y: 40, opacity: 0, duration: 1.2, stagger: .1, ease: 'expo.out', delay: .5 });
   gsap.from('.bar', { y: -40, opacity: 0, duration: 1, ease: 'expo.out', delay: .3 });
 }
+if (wantPlay) { history.replaceState(null, '', location.pathname + '#play'); addEventListener('load', () => { setTimeout(() => toPlay(true), 200); setTimeout(() => toPlay(true), 900); }); }
 addEventListener('load', () => { if (ANIM) ScrollTrigger.refresh(); domino.layout(); });
 }
